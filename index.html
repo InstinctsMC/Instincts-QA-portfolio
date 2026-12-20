@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instincts — Roblox QA Portfolio</title>
+  <style>
+    body {
+      background-color: #0d1117;
+      color: #c9d1d9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+    .card {
+      background-color: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      color: #ffffff;
+      margin-top: 0;
+      font-size: 24px;
+    }
+    h2 {
+      color: #58a6ff;
+      margin-top: 0;
+      font-size: 19px;
+      border-bottom: 1px solid #30363d;
+      padding-bottom: 8px;
+    }
+    h3 {
+      color: #79c0ff;
+      font-size: 15px;
+      margin: 18px 0 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #30363d;
+      padding: 12px;
+      text-align: left;
+    }
+    th {
+      background-color: #0d1117;
+      color: #ffffff;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 6px 0;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    pre {
+      background-color: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px;
+      color: #e6edf3;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    a {
+      color: #58a6ff;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>🛡️ Instincts — Roblox QA Tester</h1>
+    <p>I am an experienced Windows PC Roblox QA Tester focused on breaking gameplay loops, catching progression blockers, and uncovering exploits before launch. Instead of vague feedback, I deliver structured, developer-ready reports backed by <code>F9</code> Developer Console logs and clear reproduction steps.</p>
+  </div>
+
+  <div class="card">
+    <h2>⚡ 1. Core Strengths</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Focus Area</th>
+          <th>What I Catch &amp; Deliver</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Edge-Case &amp; Stress Testing</strong></td>
+          <td>Spamming inputs, rapid UI clicking, resetting mid-action, and pushing boundary limits to catch soft-locks and crashes.</td>
+        </tr>
+        <tr>
+          <td><strong>UI/UX &amp; Menu Flows</strong></td>
+          <td>Overlapping frames, broken keybinds, button delays, and resolution scaling bugs across PC screen sizes.</td>
+        </tr>
+        <tr>
+          <td><strong>Economy &amp; Progression</strong></td>
+          <td>Inventory duplication glitches, broken quest triggers, datastores failing to save, and reward mismatches.</td>
+        </tr>
+        <tr>
+          <td><strong>Performance &amp; Optimization</strong></td>
+          <td>Catching FPS drops, memory leaks, and lag spikes on mid-range hardware.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>🕹️ 2. Testing Style &amp; Example Report</h2>
+    <ul>
+      <li><strong>PC Specs:</strong> Windows PC — Ryzen 5 3550H, GTX 1650, 8GB RAM (2x4GB)</li>
+      <li><strong>Tools:</strong> Roblox Developer Console (<code>F9</code>), Instant Replay Clipping</li>
+      <li><strong>Testing Style:</strong> Testing games like a real player while stress-testing mechanics and UI to find hidden bugs fast.</li>
+    </ul>
+
+    <h3>📄 Example Bug Report Format</h3>
+    <pre>Title: Rapid Menu Closing Locks Player Movement
+Severity: High (Gameplay Blocker)
+Platform: Windows PC
+Steps to Reproduce:
+  1. Walk up to the main lobby shop NPC and press E.
+  2. Click the 'X' close button twice rapidly before the UI animation finishes.
+Expected Result: Shop UI closes cleanly and normal character movement resumes.
+Actual Result: UI closes, but camera stays locked and WASD movement freezes.
+F9 Log: Players.Instincts.PlayerGui.ShopUI.ClientHandler:42: attempt to index nil</pre>
+  </div>
+
+  <div class="card">
+    <h2>💬 3. Contact &amp; Links</h2>
+    <ul>
+      <li><strong>Discord:</strong> <code>Instinct_v</code></li>
+      <li><strong>Roblox Profile:</strong> <a href="https://www.roblox.com/users/1644248628/profile" target="_blank">Instincts</a></li>
+    </ul>
+  </div>
+
+</body>
+</html>
