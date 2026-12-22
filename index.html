@@ -394,7 +394,6 @@ h1 {
   background:var(--glass);
   border:1px solid #c084fc30;
   backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
   box-shadow:0 12px 35px #0004;
   overflow:hidden;
   transition:
@@ -569,6 +568,38 @@ code {
   font-size:11px;
 }
 
+/* REPORT DETAILS */
+
+.report-meta {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.report-meta-item {
+  padding:12px 14px;
+  background:#a855f70d;
+  border:1px solid #c084fc25;
+  border-radius:9px;
+}
+
+.report-meta-label {
+  display:block;
+  margin-bottom:3px;
+  color:#a99abf;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.report-meta-value {
+  color:#e9d5ff;
+  font-size:12px;
+  font-weight:700;
+}
+
 /* TERMINAL */
 
 .terminal {
@@ -623,6 +654,19 @@ pre {
   overflow-wrap:anywhere;
 }
 
+/* EVIDENCE NOTE */
+
+.evidence-note {
+  margin-top:15px;
+  padding:13px 15px;
+  border-left:2px solid #a855f7;
+  border-radius:0 8px 8px 0;
+  background:#a855f70d;
+  color:#b4a8c7;
+  font-size:11px;
+  line-height:1.8;
+}
+
 /* FOOTER */
 
 .footer {
@@ -661,6 +705,10 @@ pre {
   .spec-strip {
     grid-template-columns:1fr;
     gap:9px;
+  }
+
+  .report-meta {
+    grid-template-columns:1fr;
   }
 
   h1 {letter-spacing:-2px;}
@@ -722,23 +770,20 @@ pre {
     <h1>Instincts.</h1>
 
     <div class="hero-subtitle">
-      Roblox QA Tester · Bug Hunter · Gameplay Specialist
+      Experienced Roblox QA Tester · Bug Hunter · Gameplay Specialist
     </div>
 
     <p class="hero-description">
-      I am an experienced Windows PC Roblox QA Tester focused on breaking gameplay loops, catching progression blockers, and uncovering exploits before launch. Instead of vague feedback, I deliver structured, developer-ready reports backed by F9 Developer Console logs and clear reproduction steps.
+      I test Roblox games on Windows PC, explore different mechanics and look closely at how gameplay, menus and progression behave. I enjoy finding problems that are easy to miss during a normal playthrough and explaining what happened in a way developers can follow.
     </p>
 
     <div class="socials">
-
       <a class="social-btn"
         href="https://www.roblox.com/users/1644248628/profile"
         target="_blank"
         rel="noopener noreferrer">
         <span>🎮</span> Roblox Profile ↗
       </a>
-
-      <!-- DISCORD PROFILE -->
 
       <a class="social-btn"
         href="https://discord.com/users/924402400037593099"
@@ -747,7 +792,6 @@ pre {
         title="Discord: Instinct_v">
         <span>💬</span> Instinct_v
       </a>
-
     </div>
 
   </div>
@@ -787,7 +831,7 @@ pre {
   </div>
 
   <p>
-    I am an experienced Windows PC Roblox QA Tester focused on breaking gameplay loops, catching progression blockers, and uncovering exploits before launch. Instead of vague feedback, I deliver structured, developer-ready reports backed by <code>F9</code> Developer Console logs and clear reproduction steps.
+    I like to start by playing a game normally, then go back and try mechanics, menus and progression in different ways. When something does not behave as expected, I try to reproduce it and note the steps, what I expected to happen and what actually happened. I use the <code>F9</code> Developer Console and Instant Replay when they help me understand or capture an issue.
   </p>
 
 </section>
@@ -806,7 +850,6 @@ pre {
 
   <div class="table-wrap">
     <table>
-
       <thead>
         <tr>
           <th>Focus Area</th>
@@ -815,7 +858,6 @@ pre {
       </thead>
 
       <tbody>
-
         <tr>
           <td><strong>Edge-Case & Stress Testing</strong></td>
           <td>Spamming inputs, rapid UI clicking, resetting mid-action, and pushing boundary limits to catch soft-locks and crashes.</td>
@@ -835,9 +877,7 @@ pre {
           <td><strong>Performance & Optimization</strong></td>
           <td>Catching FPS drops, memory leaks, and lag spikes on mid-range hardware.</td>
         </tr>
-
       </tbody>
-
     </table>
   </div>
 
@@ -856,29 +896,42 @@ pre {
   </div>
 
   <ul>
+    <li><strong>PC Specs:</strong> Windows 11 PC — Ryzen 5 3550H, GTX 1650, 8GB RAM (2x4GB)</li>
 
-    <li>
-      <strong>PC Specs:</strong>
-      Windows 11 PC — Ryzen 5 3550H, GTX 1650, 8GB RAM (2x4GB)
-    </li>
+    <li><strong>Tools:</strong> Roblox Developer Console (<code>F9</code>), Instant Replay Clipping</li>
 
-    <li>
-      <strong>Tools:</strong>
-      Roblox Developer Console (<code>F9</code>), Instant Replay Clipping
-    </li>
-
-    <li>
-      <strong>Testing Style:</strong>
-      Testing games like a real player while trying different mechanics and interactions to spot anything that does not work as expected.
-    </li>
-
+    <li><strong>Testing Style:</strong> I play as a normal user first, then repeat actions, try less common situations and look closer at anything that behaves unexpectedly.</li>
   </ul>
 
   <h3>📄 Example Bug Report</h3>
 
   <p style="margin-bottom:14px">
-    An example of how I would write up an issue after testing. The scenario below is illustrative.
+    This is an illustrative example of how I would write up an issue. The shop-menu scenario is hypothetical, not a claim about a bug found in a specific game.
   </p>
+
+  <div class="report-meta">
+
+    <div class="report-meta-item">
+      <span class="report-meta-label">Severity</span>
+      <span class="report-meta-value">Medium (example)</span>
+    </div>
+
+    <div class="report-meta-item">
+      <span class="report-meta-label">Reproducibility</span>
+      <span class="report-meta-value">To be confirmed</span>
+    </div>
+
+    <div class="report-meta-item">
+      <span class="report-meta-label">Category</span>
+      <span class="report-meta-value">UI / Gameplay</span>
+    </div>
+
+    <div class="report-meta-item">
+      <span class="report-meta-label">Environment</span>
+      <span class="report-meta-value">Windows 11 PC · Roblox</span>
+    </div>
+
+  </div>
 
   <div class="terminal">
 
@@ -890,25 +943,29 @@ pre {
     </div>
 
     <pre>Title: Player cannot move after closing the shop
-Platform: Windows PC
+Severity: Medium (example)
+Reproducibility: To be confirmed
+Category: UI / Gameplay
+Environment: Windows 11 PC · Roblox
 
 Steps to Reproduce:
-1. Open the shop from the lobby NPC.
-2. Close the shop while the UI animation is still playing.
-3. Try moving the character using WASD.
+  1. Open the shop from the lobby NPC.
+  2. Close it while the menu animation is still playing.
+  3. Try moving the character using WASD.
 
-Expected:
-The character should be able to move normally once
-the shop has closed.
+Expected Result:
+  The character should be able to move normally once the shop has closed.
 
-Actual:
-The shop disappears, but the character remains
-unable to move.
+Actual Result (hypothetical):
+  The shop disappears, but the character remains unable to move.
 
-Evidence:
-A short screen recording showing the issue,
-along with relevant F9 output if available.</pre>
+Evidence to attach:
+  A short screen recording and relevant F9 output, if available.</pre>
 
+  </div>
+
+  <div class="evidence-note">
+    I plan to add more reports as I test different games. Each published report will be based on an issue I've personally reproduced, with the steps and evidence needed to explain it.
   </div>
 
 </section>
@@ -926,87 +983,68 @@ along with relevant F9 output if available.</pre>
 const particleContainer = document.getElementById("particles");
 
 for(let i=0;i<45;i++) {
+  const particle=document.createElement("span");
 
-  const particle = document.createElement("span");
+  particle.className="particle";
+  particle.style.left=Math.random()*100+"%";
 
-  particle.className = "particle";
-
-  particle.style.left = Math.random()*100+"%";
-
-  particle.style.animationDuration =
+  particle.style.animationDuration=
     (9+Math.random()*17)+"s";
 
-  particle.style.animationDelay =
+  particle.style.animationDelay=
     (-Math.random()*20)+"s";
 
-  const size = 2+Math.random()*3;
+  const size=2+Math.random()*3;
 
-  particle.style.width = size+"px";
-  particle.style.height = size+"px";
+  particle.style.width=size+"px";
+  particle.style.height=size+"px";
 
   particleContainer.appendChild(particle);
 }
 
 /* SMOOTH SCROLL REVEAL */
 
-const observer = new IntersectionObserver(entries=>{
-
+const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
-
     if(entry.isIntersecting) {
-
       entry.target.classList.add("visible");
-
       observer.unobserve(entry.target);
     }
-
   });
-
 },{threshold:.12});
 
 document.querySelectorAll(".reveal").forEach((element,index)=>{
-
-  element.style.transitionDelay =
-    Math.min(index*80,300)+"ms";
-
+  element.style.transitionDelay=Math.min(index*80,300)+"ms";
   observer.observe(element);
 });
 
 /* SCROLL PROGRESS */
 
-const progress = document.getElementById("progress");
+const progress=document.getElementById("progress");
 
-let ticking = false;
+let ticking=false;
 
 window.addEventListener("scroll",()=>{
-
   if(!ticking) {
-
     requestAnimationFrame(()=>{
+      const max=document.documentElement.scrollHeight-window.innerHeight;
+      const amount=max>0?window.scrollY/max:0;
 
-      const max =
-        document.documentElement.scrollHeight-window.innerHeight;
-
-      const amount =
-        max>0 ? window.scrollY/max : 0;
-
-      progress.style.transform = `scaleX(${amount})`;
-
-      ticking = false;
+      progress.style.transform=`scaleX(${amount})`;
+      ticking=false;
     });
 
-    ticking = true;
+    ticking=true;
   }
-
 },{passive:true});
 
 /* OPTIONAL SOFT CURSOR GLOW */
 
 if(window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
 
-  const glow = document.createElement("div");
+  const glow=document.createElement("div");
 
-  glow.style.cssText = `
+  glow.style.cssText=`
     position:fixed;
     width:300px;
     height:300px;
@@ -1022,17 +1060,13 @@ if(window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
   document.body.appendChild(glow);
 
   window.addEventListener("pointermove",e=>{
-
-    glow.style.left = e.clientX+"px";
-    glow.style.top = e.clientY+"px";
-    glow.style.opacity = "1";
-
+    glow.style.left=e.clientX+"px";
+    glow.style.top=e.clientY+"px";
+    glow.style.opacity="1";
   },{passive:true});
 
   document.addEventListener("pointerleave",()=>{
-
-    glow.style.opacity = "0";
-
+    glow.style.opacity="0";
   });
 }
 
