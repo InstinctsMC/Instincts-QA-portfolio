@@ -4,402 +4,501 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Instincts | Roblox QA Specialist</title>
+<meta name="theme-color" content="#080512">
+<title>Instincts | Roblox QA Tester</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+@property --beam-angle {
+  syntax:"<angle>";
+  initial-value:0deg;
+  inherits:false;
+}
+
 :root {
   --purple:#a855f7;
-  --violet:#7c3aed;
-  --light:#d8b4fe;
-  --text:#eee8fa;
-  --muted:#b4a8c7;
-  --glass:rgba(29,19,46,.78);
+  --pink:#f472d0;
+  --blue:#60a5fa;
+  --light:#e9d5ff;
+  --text:#f4edff;
+  --muted:#b8abc9;
 }
 
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-  scroll-behavior:smooth;
-}
-
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth;scroll-padding-top:35px}
 body {
   min-height:100vh;
-  padding:35px 18px;
-  background:#090611;
-  background-image:
-    radial-gradient(ellipse at 10% 5%,rgba(126,34,206,.2),transparent 38%),
-    radial-gradient(ellipse at 90% 55%,rgba(88,28,135,.18),transparent 40%);
-  background-attachment:fixed;
+  padding:30px 18px;
+  overflow-x:hidden;
   color:var(--text);
+  background:#080512;
   font-family:Inter,sans-serif;
   line-height:1.7;
-  overflow-x:hidden;
 }
+a {color:inherit}
+::selection {background:#9333ea;color:white}
 
-::selection {
-  background:#9333ea;
-  color:white;
-}
+/* ACTUAL SCROLL PROGRESS BAR */
 
-/* SCROLL PROGRESS */
-
-.progress {
+.top-track {
   position:fixed;
   top:0;
   left:0;
-  height:3px;
   width:100%;
-  background:linear-gradient(90deg,#7c3aed,#c084fc,#f0abfc);
-  transform:scaleX(0);
-  transform-origin:left;
-  z-index:1000;
-  box-shadow:0 0 15px #a855f7;
-}
-
-/* BACKGROUND */
-
-.ambient {
-  position:fixed;
-  width:350px;
-  height:350px;
-  border-radius:50%;
-  filter:blur(110px);
-  opacity:.25;
+  height:5px;
+  z-index:100000;
+  background:rgba(255,255,255,.055);
   pointer-events:none;
-  z-index:-1;
-  animation:ambient 16s ease-in-out infinite alternate;
 }
 
-.one {
-  background:#9333ea;
-  top:-120px;
-  left:-130px;
+.top-fill {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  transform:scaleX(0);
+  transform-origin:left center;
+  will-change:transform;
+  background:linear-gradient(
+    90deg,
+    #7134ee,
+    #a855f7,
+    #ec4899,
+    #ff73c9,
+    #60a5fa,
+    #7134ee
+  );
+  background-size:250% 100%;
+  animation:progressGradient 5s linear infinite;
+  box-shadow:
+    0 0 8px #a855f7,
+    0 0 15px rgba(236,72,153,.7),
+    0 0 22px rgba(96,165,250,.5);
 }
 
-.two {
-  background:#6d28d9;
-  right:-140px;
-  bottom:-120px;
-  animation-delay:-8s;
+@keyframes progressGradient {
+  to {background-position:250% 0}
 }
 
-.three {
-  background:#c084fc;
-  top:45%;
-  left:60%;
-  width:200px;
-  height:200px;
-  animation-delay:-4s;
-}
+/* GALAXY BACKGROUND */
 
-@keyframes ambient {
-  to {
-    transform:translate(100px,70px) scale(1.3);
-  }
-}
-
-/* PARTICLES */
-
-.particles {
+.space-scene {
   position:fixed;
   inset:0;
+  z-index:0;
   overflow:hidden;
   pointer-events:none;
-  z-index:-1;
+  background:
+    radial-gradient(ellipse at 48% -20%,rgba(126,34,206,.25),transparent 48%),
+    radial-gradient(ellipse at 0% 55%,rgba(88,28,135,.18),transparent 40%),
+    radial-gradient(ellipse at 100% 80%,rgba(37,99,235,.13),transparent 42%),
+    #080512;
 }
 
-.particle {
+.nebula {
   position:absolute;
-  bottom:-10px;
-  width:3px;
-  height:3px;
-  background:#d8b4fe;
+  width:65vw;
+  height:65vw;
+  min-width:380px;
+  min-height:380px;
   border-radius:50%;
-  box-shadow:0 0 12px #a855f7;
-  animation:rise linear infinite;
+  filter:blur(75px);
+  mix-blend-mode:screen;
+  opacity:.23;
+  animation:nebulaDrift 28s ease-in-out infinite alternate;
 }
 
-@keyframes rise {
-  0% {
-    transform:translateY(0);
-    opacity:0;
-  }
-  20% {opacity:.8;}
-  80% {opacity:.6;}
-  100% {
-    transform:translateY(-110vh);
-    opacity:0;
-  }
+.nebula.purple {
+  left:-20%;
+  top:-35%;
+  background:radial-gradient(circle,#a855f7,#6d28d9 32%,transparent 70%);
 }
 
-/* CONTAINER */
+.nebula.pink {
+  right:-25%;
+  top:12%;
+  background:radial-gradient(circle,#ec4899,#9333ea 36%,transparent 70%);
+  animation-duration:36s;
+  animation-delay:-12s;
+}
+
+.nebula.blue {
+  left:20%;
+  bottom:-55%;
+  background:radial-gradient(circle,#2563eb,#7c3aed 38%,transparent 70%);
+  animation-duration:42s;
+  animation-delay:-20s;
+}
+
+.nebula.violet {
+  width:35vw;
+  height:35vw;
+  left:38%;
+  top:35%;
+  opacity:.13;
+  background:radial-gradient(circle,#c084fc,transparent 68%);
+  animation-duration:23s;
+}
+
+@keyframes nebulaDrift {
+  0% {transform:translate(-5%,-4%) rotate(0) scale(.86)}
+  50% {transform:translate(7%,5%) rotate(100deg) scale(1.14)}
+  100% {transform:translate(-2%,9%) rotate(190deg) scale(.96)}
+}
+
+#starCanvas {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:2;
+  display:block;
+}
+
+/* SOFTER MOUSE GLOW - EXACT POINTER POSITION */
+
+.mouse-glow,
+.mouse-glow-core,
+.mouse-glow-spark {
+  position:fixed;
+  left:50vw;
+  top:50vh;
+  pointer-events:none;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  z-index:99999;
+  will-change:left,top;
+  mix-blend-mode:screen;
+}
+
+.mouse-glow {
+  width:470px;
+  height:470px;
+  opacity:.55;
+  background:radial-gradient(circle,
+    rgba(168,85,247,.17) 0%,
+    rgba(236,72,153,.12) 25%,
+    rgba(59,130,246,.09) 45%,
+    transparent 73%);
+  filter:blur(20px);
+}
+
+.mouse-glow-core {
+  width:170px;
+  height:170px;
+  opacity:.45;
+  background:radial-gradient(circle,
+    rgba(216,180,254,.2) 0%,
+    rgba(168,85,247,.12) 37%,
+    rgba(96,165,250,.07) 58%,
+    transparent 75%);
+  filter:blur(12px);
+}
+
+.mouse-glow-spark {
+  width:30px;
+  height:30px;
+  opacity:.38;
+  background:radial-gradient(circle,
+    rgba(255,255,255,.6),
+    rgba(216,180,254,.3) 35%,
+    transparent 75%);
+  filter:blur(5px);
+}
+
+/* CONTENT */
 
 .container {
+  position:relative;
+  z-index:4;
   max-width:900px;
-  margin:auto;
+  margin:0 auto;
 }
 
 /* NAVIGATION */
 
 .topbar {
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   gap:15px;
   margin-bottom:25px;
-  animation:fadeDown 1s ease both;
+  padding:12px 15px;
+  border:1px solid rgba(192,132,252,.2);
+  border-radius:14px;
+  background:rgba(14,9,26,.64);
+  backdrop-filter:blur(18px);
+  box-shadow:0 8px 35px rgba(0,0,0,.2);
+  animation:fadeDown .85s ease both;
 }
 
 .brand {
-  font-weight:900;
+  color:#f0ddff;
   font-size:18px;
-  letter-spacing:1px;
-  color:#e9d5ff;
+  font-weight:900;
+  letter-spacing:1.4px;
+  font-family:"Space Grotesk",sans-serif;
 }
+.brand span {color:#c084fc;text-shadow:0 0 15px #a855f7}
 
-.brand span {color:#a855f7;}
-
-.nav {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
+.nav {display:flex;flex-wrap:wrap;gap:7px}
 
 .nav a {
-  color:#a69ab9;
-  font-size:11px;
-  font-weight:800;
-  text-decoration:none;
-  padding:8px 13px;
+  position:relative;
+  padding:8px 12px;
   border-radius:8px;
-  transition:all .35s ease;
+  color:#b6a8c9;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  text-decoration:none;
+  transition:color .3s,background .3s,transform .3s;
+}
+
+.nav a::after {
+  content:"";
+  position:absolute;
+  left:12px;
+  right:12px;
+  bottom:3px;
+  height:1px;
+  background:linear-gradient(90deg,#a855f7,#ec4899,#60a5fa);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .35s ease;
 }
 
 .nav a:hover {
   color:white;
-  background:#a855f729;
-  transform:translateY(-3px);
+  background:rgba(168,85,247,.13);
+  transform:translateY(-2px);
+  text-shadow:0 0 12px #d8b4fe;
 }
+.nav a:hover::after {transform:scaleX(1)}
 
 /* HERO */
 
 .hero {
   position:relative;
-  padding:50px 38px;
-  margin-bottom:25px;
-  border-radius:22px;
-  overflow:hidden;
-  background:linear-gradient(125deg,#361b51e8,#140d22f5);
-  border:1px solid #c084fc50;
-  box-shadow:0 20px 70px #0008;
-  animation:fadeUp 1s ease both;
   isolation:isolate;
+  overflow:hidden;
+  min-height:390px;
+  padding:50px 38px;
+  margin-bottom:24px;
+  border:1px solid rgba(192,132,252,.42);
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse at 84% 12%,rgba(168,85,247,.2),transparent 42%),
+    linear-gradient(125deg,rgba(47,25,72,.88),rgba(13,8,25,.9));
+  backdrop-filter:blur(20px) saturate(145%);
+  box-shadow:0 22px 75px #0008,0 0 34px rgba(168,85,247,.1);
+  animation:fadeUp .9s ease both;
 }
 
 .hero::before {
   content:"";
   position:absolute;
   top:-100%;
-  left:-70%;
-  width:50%;
+  left:-75%;
+  width:45%;
   height:300%;
-  background:linear-gradient(90deg,transparent,#ffffff15,transparent);
-  transform:rotate(25deg);
-  animation:shine 8s ease-in-out infinite;
   pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.11),rgba(244,114,208,.08),transparent);
+  transform:rotate(25deg);
+  animation:heroSweep 9s ease-in-out infinite;
 }
 
-@keyframes shine {
-  0%,100% {left:-70%;}
-  50% {left:130%;}
+.hero::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  padding:1px;
+  pointer-events:none;
+  opacity:.55;
+  background:linear-gradient(125deg,rgba(192,132,252,.7),transparent 35%,rgba(244,114,208,.36),transparent 70%,rgba(96,165,250,.5));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+}
+
+@keyframes heroSweep {
+  0%,100% {left:-75%;opacity:0}
+  15% {opacity:1}
+  55% {left:140%;opacity:.7}
+  70% {opacity:0}
 }
 
 .hero-orb {
   position:absolute;
-  width:270px;
-  height:270px;
-  right:-80px;
-  top:-100px;
-  border:1px solid #c084fc35;
+  width:275px;
+  height:275px;
+  right:-75px;
+  top:-105px;
+  border:1px solid rgba(216,180,254,.45);
   border-radius:50%;
-  box-shadow:0 0 60px #a855f725 inset;
-  animation:rotate 25s linear infinite;
+  box-shadow:0 0 55px rgba(168,85,247,.14) inset;
+  animation:orbSpin 28s linear infinite,orbFloat 7s ease-in-out infinite;
   pointer-events:none;
 }
 
+.hero-orb::before,
 .hero-orb::after {
   content:"";
   position:absolute;
-  inset:25px;
-  border:1px solid #c084fc45;
+  inset:24px;
+  border:1px solid rgba(192,132,252,.3);
   border-radius:50%;
 }
+.hero-orb::after {inset:48px;border-color:rgba(96,165,250,.22)}
 
-@keyframes rotate {
-  to {transform:rotate(360deg);}
+@keyframes orbSpin {to {transform:rotate(360deg)}}
+@keyframes orbFloat {50% {margin-top:14px}}
+
+.hero-orb .satellite {
+  position:absolute;
+  left:31px;
+  top:31px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:white;
+  box-shadow:0 0 10px 4px #c084fc,0 0 25px #ec4899;
 }
 
-.hero-content {
-  position:relative;
-  z-index:1;
-}
+.hero-content {position:relative;z-index:1;max-width:680px}
 
 .eyebrow {
   display:inline-flex;
   align-items:center;
   gap:9px;
   padding:7px 13px;
-  border:1px solid #c084fc55;
+  margin-bottom:18px;
+  border:1px solid rgba(192,132,252,.42);
   border-radius:30px;
-  background:#a855f71a;
-  color:#d8b4fe;
+  background:rgba(168,85,247,.12);
+  color:#e4c7ff;
   font-size:10px;
   font-weight:800;
   letter-spacing:1.7px;
-  margin-bottom:18px;
 }
 
 .eyebrow-dot {
   width:7px;
   height:7px;
   border-radius:50%;
-  background:#c084fc;
+  background:#d8b4fe;
   box-shadow:0 0 12px #c084fc;
-  animation:pulse 2s infinite;
+  animation:pulse 2s ease-in-out infinite;
 }
-
-@keyframes pulse {
-  50% {
-    opacity:.4;
-    box-shadow:0 0 3px #c084fc;
-  }
-}
+@keyframes pulse {50% {opacity:.35;box-shadow:0 0 3px #c084fc}}
 
 h1 {
-  font-size:clamp(45px,8vw,72px);
-  line-height:1.1;
-  letter-spacing:-3px;
-  font-weight:900;
-  background:linear-gradient(100deg,#fff,#d8b4fe,#a855f7,#fff);
-  background-size:300% 100%;
   color:transparent;
+  background:linear-gradient(100deg,#fff,#e9d5ff 24%,#ff8be1 49%,#8ecbff 74%,#fff);
+  background-size:280% 100%;
   background-clip:text;
   -webkit-background-clip:text;
-  animation:gradient 7s ease infinite,floatTitle 5s ease-in-out infinite;
+  font-family:"Space Grotesk",sans-serif;
+  font-size:clamp(48px,8vw,76px);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-4px;
+  filter:drop-shadow(0 0 15px rgba(192,132,252,.3));
+  animation:titleGradient 7s ease infinite,titleHover 5s ease-in-out infinite;
 }
 
-@keyframes gradient {
-  50% {background-position:100% 50%;}
-}
+@keyframes titleGradient {50% {background-position:100% 50%}}
+@keyframes titleHover {50% {transform:translateY(-4px)}}
 
-@keyframes floatTitle {
-  50% {transform:translateY(-4px);}
-}
+.hero-subtitle {margin:14px 0 13px;color:#d7c4ed;font-size:13px;font-weight:700}
+.hero-description {max-width:620px;margin-bottom:24px;color:var(--muted);font-size:13px;line-height:1.95}
 
-.hero-subtitle {
-  font-size:14px;
-  font-weight:700;
-  color:#c4b5d8;
-  margin:15px 0;
-}
-
-.hero-description {
-  max-width:650px;
-  font-size:13px;
-  color:var(--muted);
-  line-height:1.9;
-  margin-bottom:25px;
-}
-
-/* SOCIAL BUTTONS */
-
-.socials {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-}
+.socials {display:flex;flex-wrap:wrap;gap:12px}
 
 .social-btn {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
   display:inline-flex;
   align-items:center;
   gap:9px;
   padding:12px 18px;
+  border:1px solid rgba(192,132,252,.5);
   border-radius:10px;
-  border:1px solid #c084fc55;
-  background:linear-gradient(135deg,#a855f733,#581c8725);
+  background:linear-gradient(135deg,rgba(168,85,247,.22),rgba(88,28,135,.16));
   color:#f3e8ff;
-  text-decoration:none;
   font-size:12px;
   font-weight:800;
-  transition:all .4s cubic-bezier(.2,.8,.2,1);
+  text-decoration:none;
+  transition:transform .35s,border-color .35s,box-shadow .35s;
 }
 
-.social-btn span {font-size:17px;}
-
+.social-btn span {font-size:17px}
+.social-btn::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.23),transparent 70%);
+  transform:translateX(-130%);
+  transition:transform .75s ease;
+}
+.social-btn:hover::before {transform:translateX(130%)}
 .social-btn:hover {
-  transform:translateY(-5px) scale(1.04);
-  border-color:#c084fc;
-  box-shadow:0 0 30px #a855f755;
+  transform:translateY(-5px) scale(1.035);
+  border-color:#e9d5ff;
+  box-shadow:0 0 25px rgba(168,85,247,.48),0 0 34px rgba(236,72,153,.19);
 }
 
-/* SPECS */
+/* HARDWARE */
 
 .spec-strip {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:12px;
-  margin-bottom:25px;
+  margin-bottom:24px;
 }
 
 .spec {
+  position:relative;
+  overflow:hidden;
   padding:16px;
+  border:1px solid rgba(192,132,252,.26);
   border-radius:13px;
-  background:#1e142ecc;
-  border:1px solid #c084fc35;
-  transition:all .4s ease;
+  background:rgba(25,16,41,.77);
+  backdrop-filter:blur(18px);
+  transition:transform .35s,border-color .35s,box-shadow .35s;
 }
+
+.spec-label {display:block;margin-bottom:5px;color:#ad9abb;font-size:10px;font-weight:800;letter-spacing:1px}
+.spec-value {color:#eadbfa;font-size:13px;font-weight:800}
 
 .spec:hover {
-  transform:translateY(-6px);
-  border-color:#a855f7;
-  box-shadow:0 10px 30px #a855f725;
+  transform:translateY(-5px);
+  border-color:#c084fc;
+  box-shadow:0 10px 30px rgba(168,85,247,.16);
 }
 
-.spec-label {
-  display:block;
-  color:#a99abf;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:1px;
-  margin-bottom:5px;
-}
-
-.spec-value {
-  color:#e9d5ff;
-  font-size:13px;
-  font-weight:800;
-}
-
-/* CARDS */
+/* INFO CARDS */
 
 .card {
   position:relative;
-  padding:28px;
-  margin-bottom:22px;
-  border-radius:17px;
-  background:var(--glass);
-  border:1px solid #c084fc30;
-  backdrop-filter:blur(18px);
-  box-shadow:0 12px 35px #0004;
+  isolation:isolate;
   overflow:hidden;
-  transition:
-    transform .6s cubic-bezier(.2,.8,.2,1),
-    border-color .4s,
-    box-shadow .5s;
+  margin-bottom:22px;
+  padding:28px;
+  border:1px solid rgba(192,132,252,.25);
+  border-radius:17px;
+  background:rgba(20,13,34,.76);
+  backdrop-filter:blur(20px) saturate(140%);
+  box-shadow:0 12px 35px rgba(0,0,0,.28);
+  transform-style:preserve-3d;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .45s;
 }
 
 .card::before {
@@ -407,34 +506,201 @@ h1 {
   position:absolute;
   top:-150px;
   right:-100px;
-  width:220px;
-  height:220px;
-  background:#a855f7;
-  opacity:.05;
-  filter:blur(65px);
+  width:240px;
+  height:240px;
   border-radius:50%;
-  transition:.5s;
+  background:#a855f7;
+  filter:blur(70px);
+  opacity:.055;
   pointer-events:none;
+  transition:opacity .4s;
+}
+
+.card::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  padding:1px;
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(350px circle at var(--mx,50%) var(--my,50%),rgba(216,180,254,.65),rgba(236,72,153,.2) 35%,transparent 68%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  transition:opacity .3s;
 }
 
 .card:hover {
-  transform:translateY(-7px);
-  border-color:#c084fc99;
-  box-shadow:0 20px 50px #0006,0 0 30px #a855f720;
+  transform:translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  border-color:rgba(216,180,254,.72);
+  box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 30px rgba(168,85,247,.14);
 }
 
-.card:hover::before {opacity:.2;}
+.card:hover::before {opacity:.18}
+.card:hover::after {opacity:1}
 
-/* REVEAL */
+/* TRAVELLING CARD EDGE */
+
+.edge-beam {
+  position:absolute;
+  inset:0;
+  z-index:9;
+  padding:1.6px;
+  border-radius:inherit;
+  pointer-events:none;
+  opacity:0;
+  background:conic-gradient(from var(--beam-angle),
+    transparent 0deg 270deg,
+    rgba(168,85,247,.25) 282deg,
+    #a855f7 294deg,
+    #ff8be1 306deg,
+    #e9d5ff 314deg,
+    #72c9ff 324deg,
+    rgba(96,165,250,.1) 336deg,
+    transparent 350deg 360deg);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+}
+
+.card:hover .edge-beam,
+.spec:hover .edge-beam,
+.terminal:hover .edge-beam,
+.report-meta-item:hover .edge-beam {
+  opacity:1;
+  animation:edgeBeamRotate 4.2s linear infinite;
+}
+
+@keyframes edgeBeamRotate {to {--beam-angle:360deg}}
+
+/* SECTION HEADINGS */
+
+.section-top {display:flex;align-items:center;gap:13px;margin-bottom:20px}
+
+.section-number {
+  display:flex;
+  flex-shrink:0;
+  align-items:center;
+  justify-content:center;
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  color:#f4eaff;
+  font-size:12px;
+  font-weight:900;
+  background:linear-gradient(135deg,#9333ea,#5b21b6 65%,#2563eb);
+  box-shadow:0 0 20px rgba(168,85,247,.32);
+  transition:transform .4s;
+}
+
+.card:hover .section-number {transform:rotate(-7deg) scale(1.09)}
+
+h2 {color:#e9d5ff;font-size:18px;font-weight:800}
+
+.section-line {
+  height:1px;
+  width:100%;
+  margin-top:8px;
+  background:linear-gradient(90deg,#a855f7,#ec4899,#60a5fa,transparent);
+  background-size:200% 100%;
+  animation:lineFlow 8s linear infinite;
+}
+@keyframes lineFlow {to {background-position:200% 0}}
+
+h3 {margin:24px 0 12px;color:#d3b3fa;font-size:13px}
+p {color:#c4b8d3;font-size:13px;line-height:1.95}
+
+/* TABLE */
+
+.table-wrap {width:100%;overflow-x:auto;border:1px solid rgba(192,132,252,.27);border-radius:11px}
+table {width:100%;min-width:550px;border-collapse:collapse;background:rgba(12,8,21,.64)}
+th,td {padding:14px;border-bottom:1px solid rgba(192,132,252,.13);text-align:left;font-size:12px}
+th {background:rgba(126,34,206,.17);color:#e0c5ff;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+td {color:#c4b8d3}
+td strong {color:#eee4ff}
+tbody tr {transition:background .25s}
+tbody tr:hover {background:rgba(168,85,247,.12)}
+tbody tr:last-child td {border-bottom:0}
+
+/* TESTING NOTES */
+
+ul {margin:12px 0;padding-left:21px}
+li {margin-bottom:12px;padding-left:4px;color:#c4b8d3;font-size:13px}
+li::marker {color:#c084fc}
+li strong {color:#eee4ff}
+
+code {
+  padding:3px 7px;
+  border-radius:5px;
+  background:rgba(168,85,247,.14);
+  color:#e0c2ff;
+  font-family:"JetBrains Mono",monospace;
+  font-size:11px;
+}
+
+/* BUG REPORT */
+
+.report-intro {margin-bottom:14px}
+.report-meta {display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:15px}
+
+.report-meta-item {
+  position:relative;
+  overflow:hidden;
+  padding:12px 14px;
+  border:1px solid rgba(192,132,252,.22);
+  border-radius:9px;
+  background:rgba(168,85,247,.055);
+}
+
+.report-meta-label {display:block;margin-bottom:3px;color:#a99abf;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.report-meta-value {color:#e9d5ff;font-size:12px;font-weight:700}
+
+.terminal {
+  overflow:hidden;
+  border:1px solid rgba(192,132,252,.43);
+  border-radius:12px;
+  background:rgba(8,6,16,.91);
+  transition:transform .35s,border-color .35s,box-shadow .35s;
+}
+.terminal:hover {transform:translateY(-3px);border-color:#d8b4fe;box-shadow:0 0 25px rgba(168,85,247,.16)}
+.terminal-head {display:flex;align-items:center;gap:7px;padding:13px 15px;border-bottom:1px solid rgba(192,132,252,.2);background:rgba(27,18,41,.9)}
+.dot {width:9px;height:9px;border-radius:50%}
+.red {background:#fb7185}
+.yellow {background:#fbbf24}
+.green {background:#4ade80}
+.terminal-title {margin-left:8px;color:#bda7d3;font-family:"JetBrains Mono",monospace;font-size:10px}
+
+pre {
+  overflow-x:auto;
+  margin:0;
+  padding:19px;
+  color:#e4d5f6;
+  font-family:"JetBrains Mono",monospace;
+  font-size:11px;
+  line-height:1.9;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.evidence-note {
+  margin-top:15px;
+  padding:13px 15px;
+  border-left:2px solid #a855f7;
+  border-radius:0 8px 8px 0;
+  background:rgba(168,85,247,.07);
+  color:#b9adc9;
+  font-size:11px;
+  line-height:1.8;
+}
+
+/* SCROLL REVEALS */
 
 .reveal {
   opacity:0;
-  transform:translateY(40px) scale(.98);
-  filter:blur(5px);
-  transition:
-    opacity .9s ease,
-    transform 1s cubic-bezier(.2,.7,.2,1),
-    filter .9s ease;
+  transform:translateY(32px) scale(.985);
+  filter:blur(4px);
+  transition:opacity .85s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .85s ease;
 }
 
 .reveal.visible {
@@ -443,508 +709,157 @@ h1 {
   filter:blur(0);
 }
 
-/* SECTION HEADINGS */
-
-.section-top {
-  display:flex;
-  align-items:center;
-  gap:13px;
-  margin-bottom:20px;
-}
-
-.section-number {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:38px;
-  height:38px;
-  flex-shrink:0;
-  border-radius:11px;
-  color:#e9d5ff;
-  font-size:12px;
-  font-weight:900;
-  background:linear-gradient(135deg,#9333ea,#5b21b6);
-  box-shadow:0 0 20px #a855f740;
-  transition:.4s;
-}
-
-.card:hover .section-number {
-  transform:rotate(-5deg) scale(1.1);
-}
-
-h2 {
-  color:#e9d5ff;
-  font-size:18px;
-  font-weight:800;
-  margin:0;
-}
-
-.section-line {
-  height:1px;
-  width:100%;
-  margin-top:8px;
-  background:linear-gradient(90deg,#a855f7,transparent);
-}
-
-h3 {
-  color:#c4a1f5;
-  font-size:13px;
-  margin:24px 0 12px;
-}
-
-p {
-  font-size:13px;
-  color:#c0b5d0;
-  line-height:1.95;
-}
-
-/* TABLE */
-
-.table-wrap {
-  width:100%;
-  overflow-x:auto;
-  border-radius:11px;
-  border:1px solid #c084fc30;
-}
-
-table {
-  width:100%;
-  min-width:550px;
-  border-collapse:collapse;
-  background:#0c08158c;
-}
-
-th,td {
-  padding:14px;
-  text-align:left;
-  border-bottom:1px solid #c084fc20;
-  font-size:12px;
-}
-
-th {
-  color:#d8b4fe;
-  background:#7e22ce29;
-  text-transform:uppercase;
-  letter-spacing:1px;
-  font-size:10px;
-}
-
-td {color:#c0b5d0;}
-td strong {color:#eee4ff;}
-
-tbody tr {
-  transition:.3s;
-}
-
-tbody tr:hover {
-  background:#a855f71c;
-}
-
-tbody tr:last-child td {border:0;}
-
-/* LISTS */
-
-ul {
-  padding-left:21px;
-  margin:12px 0;
-}
-
-li {
-  font-size:13px;
-  color:#c0b5d0;
-  margin-bottom:12px;
-  padding-left:4px;
-}
-
-li::marker {color:#c084fc;}
-li strong {color:#eee4ff;}
-
-code {
-  font-family:'JetBrains Mono',monospace;
-  background:#a855f722;
-  color:#d8b4fe;
-  padding:3px 7px;
-  border-radius:5px;
-  font-size:11px;
-}
-
-/* REPORT DETAILS */
-
-.report-meta {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-  margin-bottom:15px;
-}
-
-.report-meta-item {
-  padding:12px 14px;
-  background:#a855f70d;
-  border:1px solid #c084fc25;
-  border-radius:9px;
-}
-
-.report-meta-label {
-  display:block;
-  margin-bottom:3px;
-  color:#a99abf;
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:1px;
-  text-transform:uppercase;
-}
-
-.report-meta-value {
-  color:#e9d5ff;
-  font-size:12px;
-  font-weight:700;
-}
-
-/* TERMINAL */
-
-.terminal {
-  background:#0b0812;
-  border:1px solid #c084fc50;
-  border-radius:12px;
-  overflow:hidden;
-  transition:.4s;
-}
-
-.terminal:hover {
-  border-color:#c084fc;
-  box-shadow:0 0 25px #a855f722;
-  transform:translateY(-3px);
-}
-
-.terminal-head {
-  display:flex;
-  align-items:center;
-  gap:7px;
-  padding:13px 15px;
-  background:#1b1229;
-  border-bottom:1px solid #c084fc25;
-}
-
-.dot {
-  width:9px;
-  height:9px;
-  border-radius:50%;
-}
-
-.red {background:#fb7185;}
-.yellow {background:#fbbf24;}
-.green {background:#4ade80;}
-
-.terminal-title {
-  font-family:'JetBrains Mono',monospace;
-  color:#ad91cb;
-  font-size:10px;
-  margin-left:8px;
-}
-
-pre {
-  padding:19px;
-  margin:0;
-  color:#e4d5f6;
-  font-family:'JetBrains Mono',monospace;
-  font-size:11px;
-  line-height:1.9;
-  overflow-x:auto;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-
-/* EVIDENCE NOTE */
-
-.evidence-note {
-  margin-top:15px;
-  padding:13px 15px;
-  border-left:2px solid #a855f7;
-  border-radius:0 8px 8px 0;
-  background:#a855f70d;
-  color:#b4a8c7;
-  font-size:11px;
-  line-height:1.8;
-}
-
-/* FOOTER */
-
-.footer {
-  text-align:center;
-  color:#917ba6;
-  font-size:10px;
-  letter-spacing:2px;
-  padding:25px 0;
-}
-
-/* ENTRANCE */
+.footer {padding:25px 0;color:#917ba6;text-align:center;font-size:10px;letter-spacing:2px}
 
 @keyframes fadeUp {
-  from {opacity:0;transform:translateY(25px);}
-  to {opacity:1;transform:translateY(0);}
+  from {opacity:0;transform:translateY(25px)}
+  to {opacity:1;transform:translateY(0)}
 }
-
 @keyframes fadeDown {
-  from {opacity:0;transform:translateY(-15px);}
-  to {opacity:1;transform:translateY(0);}
+  from {opacity:0;transform:translateY(-15px)}
+  to {opacity:1;transform:translateY(0)}
 }
 
 /* MOBILE */
 
 @media(max-width:650px) {
-  body {padding:22px 12px;}
-
-  .topbar {
-    flex-direction:column;
-    align-items:flex-start;
-  }
-
-  .hero {padding:35px 20px;}
-  .card {padding:20px 16px;}
-
-  .spec-strip {
-    grid-template-columns:1fr;
-    gap:9px;
-  }
-
-  .report-meta {
-    grid-template-columns:1fr;
-  }
-
-  h1 {letter-spacing:-2px;}
+  body {padding:22px 12px}
+  .topbar {flex-direction:column;align-items:flex-start}
+  .hero {min-height:0;padding:36px 21px}
+  .hero-orb {right:-155px;opacity:.48}
+  .card {padding:21px 16px}
+  .spec-strip {grid-template-columns:1fr;gap:9px}
+  .report-meta {grid-template-columns:1fr}
+  h1 {letter-spacing:-2px}
+  .mouse-glow {width:350px;height:350px;opacity:.4}
+  .mouse-glow-core {width:130px;height:130px;opacity:.35}
+  .nebula {opacity:.15}
 }
-
-/* ACCESSIBILITY */
 
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {
     animation-duration:.01ms!important;
     animation-iteration-count:1!important;
-    transition-duration:.01ms!important;
     scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
   }
-
-  .reveal {
-    opacity:1;
-    transform:none;
-    filter:none;
-  }
+  .reveal {opacity:1;transform:none;filter:none}
 }
 </style>
 </head>
 
 <body>
 
-<div class="progress" id="progress"></div>
+<!-- THE BAR FILLS AS THE PAGE SCROLLS -->
+<div class="top-track" aria-hidden="true">
+  <div class="top-fill" id="topFill"></div>
+</div>
 
-<div class="ambient one"></div>
-<div class="ambient two"></div>
-<div class="ambient three"></div>
+<div class="space-scene" aria-hidden="true">
+  <div class="nebula purple"></div>
+  <div class="nebula pink"></div>
+  <div class="nebula blue"></div>
+  <div class="nebula violet"></div>
+  <canvas id="starCanvas"></canvas>
+</div>
 
-<div class="particles" id="particles"></div>
+<!-- DIRECT CURSOR LIGHT -->
+<div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+<div class="mouse-glow-core" id="mouseGlowCore" aria-hidden="true"></div>
+<div class="mouse-glow-spark" id="mouseGlowSpark" aria-hidden="true"></div>
 
 <main class="container">
 
-<header class="topbar">
-  <div class="brand">INSTINCTS<span>.</span></div>
+  <header class="topbar">
+    <div class="brand">INSTINCTS<span>.</span></div>
+    <nav class="nav">
+      <a href="#about">ABOUT</a>
+      <a href="#checks">WHAT I CHECK</a>
+      <a href="#testing">HOW I TEST</a>
+    </nav>
+  </header>
 
-  <nav class="nav">
-    <a href="#about">ABOUT</a>
-    <a href="#strengths">SKILLS</a>
-    <a href="#testing">TESTING</a>
-  </nav>
-</header>
-
-<!-- HERO -->
-
-<section class="hero">
-  <div class="hero-orb"></div>
-
-  <div class="hero-content">
-
-    <div class="eyebrow">
-      <span class="eyebrow-dot"></span>
-      ROBLOX QA PORTFOLIO
+  <section class="hero">
+    <div class="hero-orb" aria-hidden="true"><span class="satellite"></span></div>
+    <div class="hero-content">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> ROBLOX QA PORTFOLIO</div>
+      <h1>Instincts.</h1>
+      <div class="hero-subtitle">Roblox player · Learning QA · Bug hunting</div>
+      <p class="hero-description">
+        I spend a lot of time on Roblox, and I notice when little things break the game — a jump that doesn't register, a platform you fall through, or a button that stops working. I started paying more attention to why those things happen, and I'd like to help developers track them down.
+      </p>
+      <div class="socials">
+        <a class="social-btn" href="https://www.roblox.com/users/1644248628/profile" target="_blank" rel="noopener noreferrer"><span>🎮</span> Roblox Profile ↗</a>
+        <a class="social-btn" href="https://discord.com/users/924402400037593099" target="_blank" rel="noopener noreferrer"><span>💬</span> Instinct_v</a>
+      </div>
     </div>
+  </section>
 
-    <h1>Instincts.</h1>
+  <section class="spec-strip reveal" aria-label="PC specifications">
+    <div class="spec"><span class="spec-label">Operating System</span><span class="spec-value">Windows 11</span></div>
+    <div class="spec"><span class="spec-label">Processor</span><span class="spec-value">Ryzen 5 3550H</span></div>
+    <div class="spec"><span class="spec-label">Graphics / Memory</span><span class="spec-value">GTX 1650 · 8GB RAM (2x4GB)</span></div>
+  </section>
 
-    <div class="hero-subtitle">
-      Experienced Roblox QA Tester · Bug Hunter · Gameplay Specialist
+  <section class="card reveal" id="about">
+    <div class="section-top">
+      <div class="section-number">01</div>
+      <div><h2>A Bit About Me</h2><div class="section-line"></div></div>
     </div>
-
-    <p class="hero-description">
-      I test Roblox games on Windows PC, explore different mechanics and look closely at how gameplay, menus and progression behave. I enjoy finding problems that are easy to miss during a normal playthrough and explaining what happened in a way developers can follow.
+    <p>
+      I'm still getting experience with QA, but I already find myself testing things while I play. I'll retry a jump, walk into an object from different angles, or press a button a few times to see if it behaves differently. When something looks wrong, I try to make it happen again instead of just moving on. I've also used the F9 Developer Console to check errors and Instant Replay to save a clip when something goes wrong.
     </p>
+  </section>
 
-    <div class="socials">
-      <a class="social-btn"
-        href="https://www.roblox.com/users/1644248628/profile"
-        target="_blank"
-        rel="noopener noreferrer">
-        <span>🎮</span> Roblox Profile ↗
-      </a>
+  <section class="card reveal" id="checks">
+    <div class="section-top">
+      <div class="section-number">02</div>
+      <div><h2>Things I Usually Check</h2><div class="section-line"></div></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Area</th><th>What I try</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Movement</strong></td><td>Retry jumps, land on platform edges, touch parts from different angles, and see whether I get stuck or fall through.</td></tr>
+          <tr><td><strong>Menus & Buttons</strong></td><td>Open and close menus, click buttons more than once, and check whether anything freezes, stops responding or appears out of place.</td></tr>
+          <tr><td><strong>Items & Progress</strong></td><td>Try picking up or using items, claiming rewards, resetting and respawning, and checking whether checkpoints behave properly.</td></tr>
+          <tr><td><strong>Performance</strong></td><td>Pay attention to stutters, long loading and sudden FPS drops, and note when they happen.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-      <a class="social-btn"
-        href="https://discord.com/users/924402400037593099"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="Discord: Instinct_v">
-        <span>💬</span> Instinct_v
-      </a>
+  <section class="card reveal" id="testing">
+    <div class="section-top">
+      <div class="section-number">03</div>
+      <div><h2>How I Test</h2><div class="section-line"></div></div>
+    </div>
+    <ul>
+      <li><strong>PC:</strong> Windows 11 — Ryzen 5 3550H, GTX 1650, 8GB RAM (2x4GB)</li>
+      <li><strong>Tools:</strong> Roblox Developer Console (<code>F9</code>) and Instant Replay clipping.</li>
+      <li><strong>My usual approach:</strong> I play normally first. Then I go back to anything that seemed off and try it again — maybe a different jump, a weird angle, or pressing a button quickly. I write down what I did and what actually happened so someone else can try it too.</li>
+    </ul>
+
+    <h3>Example Bug Report</h3>
+    <p class="report-intro">This shop example is made up. It's just to show how I'd lay out a report; I haven't found this bug in a real game.</p>
+
+    <div class="report-meta">
+      <div class="report-meta-item"><span class="report-meta-label">Severity</span><span class="report-meta-value">Medium (example)</span></div>
+      <div class="report-meta-item"><span class="report-meta-label">Reproducibility</span><span class="report-meta-value">To be checked</span></div>
+      <div class="report-meta-item"><span class="report-meta-label">Category</span><span class="report-meta-value">UI / Gameplay</span></div>
+      <div class="report-meta-item"><span class="report-meta-label">Environment</span><span class="report-meta-value">Windows 11 PC · Roblox</span></div>
     </div>
 
-  </div>
-</section>
-
-<!-- SPECS -->
-
-<section class="spec-strip reveal">
-
-  <div class="spec">
-    <span class="spec-label">Operating System</span>
-    <span class="spec-value">Windows 11</span>
-  </div>
-
-  <div class="spec">
-    <span class="spec-label">Processor</span>
-    <span class="spec-value">Ryzen 5 3550H</span>
-  </div>
-
-  <div class="spec">
-    <span class="spec-label">Graphics / Memory</span>
-    <span class="spec-value">GTX 1650 · 8GB RAM (2x4GB)</span>
-  </div>
-
-</section>
-
-<!-- ABOUT -->
-
-<section class="card reveal" id="about">
-
-  <div class="section-top">
-    <div class="section-number">01</div>
-    <div>
-      <h2>About Me</h2>
-      <div class="section-line"></div>
-    </div>
-  </div>
-
-  <p>
-    I like to start by playing a game normally, then go back and try mechanics, menus and progression in different ways. When something does not behave as expected, I try to reproduce it and note the steps, what I expected to happen and what actually happened. I use the <code>F9</code> Developer Console and Instant Replay when they help me understand or capture an issue.
-  </p>
-
-</section>
-
-<!-- STRENGTHS -->
-
-<section class="card reveal" id="strengths">
-
-  <div class="section-top">
-    <div class="section-number">02</div>
-    <div>
-      <h2>Core Strengths</h2>
-      <div class="section-line"></div>
-    </div>
-  </div>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Focus Area</th>
-          <th>What I Catch & Deliver</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <tr>
-          <td><strong>Edge-Case & Stress Testing</strong></td>
-          <td>Spamming inputs, rapid UI clicking, resetting mid-action, and pushing boundary limits to catch soft-locks and crashes.</td>
-        </tr>
-
-        <tr>
-          <td><strong>UI/UX & Menu Flows</strong></td>
-          <td>Overlapping frames, broken keybinds, button delays, and resolution scaling bugs across PC screen sizes.</td>
-        </tr>
-
-        <tr>
-          <td><strong>Economy & Progression</strong></td>
-          <td>Inventory duplication glitches, broken quest triggers, datastores failing to save, and reward mismatches.</td>
-        </tr>
-
-        <tr>
-          <td><strong>Performance & Optimization</strong></td>
-          <td>Catching FPS drops, memory leaks, and lag spikes on mid-range hardware.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-</section>
-
-<!-- TESTING -->
-
-<section class="card reveal" id="testing">
-
-  <div class="section-top">
-    <div class="section-number">03</div>
-    <div>
-      <h2>Testing Style & Example Report</h2>
-      <div class="section-line"></div>
-    </div>
-  </div>
-
-  <ul>
-    <li><strong>PC Specs:</strong> Windows 11 PC — Ryzen 5 3550H, GTX 1650, 8GB RAM (2x4GB)</li>
-
-    <li><strong>Tools:</strong> Roblox Developer Console (<code>F9</code>), Instant Replay Clipping</li>
-
-    <li><strong>Testing Style:</strong> I play as a normal user first, then repeat actions, try less common situations and look closer at anything that behaves unexpectedly.</li>
-  </ul>
-
-  <h3>📄 Example Bug Report</h3>
-
-  <p style="margin-bottom:14px">
-    This is an illustrative example of how I would write up an issue. The shop-menu scenario is hypothetical, not a claim about a bug found in a specific game.
-  </p>
-
-  <div class="report-meta">
-
-    <div class="report-meta-item">
-      <span class="report-meta-label">Severity</span>
-      <span class="report-meta-value">Medium (example)</span>
-    </div>
-
-    <div class="report-meta-item">
-      <span class="report-meta-label">Reproducibility</span>
-      <span class="report-meta-value">To be confirmed</span>
-    </div>
-
-    <div class="report-meta-item">
-      <span class="report-meta-label">Category</span>
-      <span class="report-meta-value">UI / Gameplay</span>
-    </div>
-
-    <div class="report-meta-item">
-      <span class="report-meta-label">Environment</span>
-      <span class="report-meta-value">Windows 11 PC · Roblox</span>
-    </div>
-
-  </div>
-
-  <div class="terminal">
-
-    <div class="terminal-head">
-      <span class="dot red"></span>
-      <span class="dot yellow"></span>
-      <span class="dot green"></span>
-      <span class="terminal-title">BUG_REPORT.txt</span>
-    </div>
-
-    <pre>Title: Player cannot move after closing the shop
+    <div class="terminal">
+      <div class="terminal-head">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="terminal-title">BUG_REPORT.txt</span>
+      </div>
+      <pre>Title: Player cannot move after closing the shop
 Severity: Medium (example)
-Reproducibility: To be confirmed
+Reproducibility: To be checked
 Category: UI / Gameplay
 Environment: Windows 11 PC · Roblox
 
@@ -959,117 +874,247 @@ Expected Result:
 Actual Result (hypothetical):
   The shop disappears, but the character remains unable to move.
 
-Evidence to attach:
+Evidence:
   A short screen recording and relevant F9 output, if available.</pre>
+    </div>
 
-  </div>
+    <div class="evidence-note">
+      I'm still building up real testing examples, so I won't claim a bug as mine unless I've actually found it and can show how to reproduce it. I'll add proper reports here as I get them.
+    </div>
+  </section>
 
-  <div class="evidence-note">
-    I plan to add more reports as I test different games. Each published report will be based on an issue I've personally reproduced, with the steps and evidence needed to explain it.
-  </div>
-
-</section>
-
-<footer class="footer">
-  INSTINCTS · ROBLOX QA PORTFOLIO
-</footer>
+  <footer class="footer">INSTINCTS · ROBLOX QA PORTFOLIO</footer>
 
 </main>
 
 <script>
+/* REAL SCROLL PROGRESS: 0% AT TOP, 100% AT BOTTOM */
+(() => {
+  const fill = document.getElementById("topFill");
 
-/* FLOATING PARTICLES */
+  function updateProgress() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight;
+    const visibleHeight = window.innerHeight;
+    const scrollable = scrollHeight - visibleHeight;
 
-const particleContainer = document.getElementById("particles");
+    const progress = scrollable > 0
+      ? Math.min(1, Math.max(0, scrollTop / scrollable))
+      : 0;
 
-for(let i=0;i<45;i++) {
-  const particle=document.createElement("span");
+    fill.style.transform = "scaleX(" + progress + ")";
+  }
 
-  particle.className="particle";
-  particle.style.left=Math.random()*100+"%";
+  window.addEventListener("scroll", updateProgress, {passive:true});
+  window.addEventListener("resize", updateProgress, {passive:true});
+  updateProgress();
+})();
 
-  particle.style.animationDuration=
-    (9+Math.random()*17)+"s";
+/* GALAXY STARS AND SHOOTING STARS */
+(() => {
+  const canvas = document.getElementById("starCanvas");
+  const ctx = canvas.getContext("2d");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  particle.style.animationDelay=
-    (-Math.random()*20)+"s";
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let stars = [];
+  let meteors = [];
+  let lastMeteor = 0;
 
-  const size=2+Math.random()*3;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
 
-  particle.style.width=size+"px";
-  particle.style.height=size+"px";
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
 
-  particleContainer.appendChild(particle);
-}
+    const count = Math.min(420,Math.max(180,Math.floor(width * height / 3000)));
 
-/* SMOOTH SCROLL REVEAL */
+    stars = Array.from({length:count},() => ({
+      x:Math.random() * width,
+      y:Math.random() * height,
+      radius:Math.random() * 1.45 + .35,
+      alpha:Math.random() * .65 + .2,
+      phase:Math.random() * Math.PI * 2,
+      speed:Math.random() * .018 + .004,
+      drift:(Math.random() - .5) * .12,
+      tint:Math.random()
+    }));
+  }
 
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
+  function addMeteor(now) {
+    if (now - lastMeteor < 2600 + Math.random() * 3600) return;
+    lastMeteor = now;
+
+    meteors.push({
+      x:width * (.65 + Math.random() * .4),
+      y:Math.random() * height * .48,
+      vx:-7 - Math.random() * 5,
+      vy:3.2 + Math.random() * 3,
+      life:0,
+      max:45 + Math.random() * 24,
+      length:85 + Math.random() * 90
+    });
+  }
+
+  function draw(now) {
+    ctx.clearRect(0,0,width,height);
+
+    for (const star of stars) {
+      star.phase += star.speed;
+      star.x += star.drift;
+
+      if (star.x < -3) star.x = width + 3;
+      if (star.x > width + 3) star.x = -3;
+
+      const twinkle = .48 + Math.sin(star.phase) * .38;
+      const alpha = Math.max(.08,Math.min(1,star.alpha * twinkle));
+      const colour = star.tint > .84
+        ? "216,180,254"
+        : star.tint > .68
+          ? "190,205,255"
+          : "255,255,255";
+
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(${colour},${alpha})`;
+      ctx.arc(star.x,star.y,star.radius,0,Math.PI * 2);
+      ctx.fill();
+
+      if (star.radius > 1.35 && alpha > .65) {
+        ctx.strokeStyle = `rgba(216,180,254,${alpha * .42})`;
+        ctx.lineWidth = .65;
+        ctx.beginPath();
+        ctx.moveTo(star.x - 4,star.y);
+        ctx.lineTo(star.x + 4,star.y);
+        ctx.moveTo(star.x,star.y - 4);
+        ctx.lineTo(star.x,star.y + 4);
+        ctx.stroke();
+      }
     }
-  });
-},{threshold:.12});
 
-document.querySelectorAll(".reveal").forEach((element,index)=>{
-  element.style.transitionDelay=Math.min(index*80,300)+"ms";
-  observer.observe(element);
+    if (!reduceMotion && !document.hidden) addMeteor(now);
+
+    meteors = meteors.filter(m => m.life < m.max);
+
+    for (const m of meteors) {
+      const fade = 1 - m.life / m.max;
+      const tailX = m.x - m.vx * (m.length / 12);
+      const tailY = m.y - m.vy * (m.length / 12);
+
+      const gradient = ctx.createLinearGradient(m.x,m.y,tailX,tailY);
+      gradient.addColorStop(0,`rgba(255,255,255,${fade})`);
+      gradient.addColorStop(.2,`rgba(232,180,255,${fade * .8})`);
+      gradient.addColorStop(1,"rgba(168,85,247,0)");
+
+      ctx.strokeStyle = gradient;
+      ctx.lineWidth = 2;
+      ctx.shadowBlur = 13;
+      ctx.shadowColor = "#c084fc";
+      ctx.beginPath();
+      ctx.moveTo(m.x,m.y);
+      ctx.lineTo(tailX,tailY);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      m.x += m.vx;
+      m.y += m.vy;
+      m.life++;
+    }
+
+    if (!reduceMotion) requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener("resize",resize,{passive:true});
+
+  if (reduceMotion) draw(0);
+  else requestAnimationFrame(draw);
+})();
+
+/* MOUSE LIGHT: NO FOLLOW, NO DELAY */
+(() => {
+  const layers = [
+    document.getElementById("mouseGlow"),
+    document.getElementById("mouseGlowCore"),
+    document.getElementById("mouseGlowSpark")
+  ];
+
+  function positionLight(x,y) {
+    const left = x + "px";
+    const top = y + "px";
+
+    layers.forEach(layer => {
+      layer.style.left = left;
+      layer.style.top = top;
+    });
+  }
+
+  // Initial position before the mouse moves.
+  positionLight(window.innerWidth / 2,window.innerHeight / 2);
+
+  // Set the exact mouse coordinates immediately.
+  window.addEventListener("pointermove",event => {
+    if (event.pointerType === "touch") return;
+    positionLight(event.clientX,event.clientY);
+  },{passive:true});
+})();
+
+/* ADD ROTATING EDGE LIGHT TO THE PANELS */
+document.querySelectorAll(".card,.spec,.terminal,.report-meta-item").forEach(panel => {
+  const beam = document.createElement("span");
+  beam.className = "edge-beam";
+  beam.setAttribute("aria-hidden","true");
+  panel.prepend(beam);
 });
 
-/* SCROLL PROGRESS */
+/* SCROLL REVEAL */
+(() => {
+  const items = document.querySelectorAll(".reveal");
 
-const progress=document.getElementById("progress");
-
-let ticking=false;
-
-window.addEventListener("scroll",()=>{
-  if(!ticking) {
-    requestAnimationFrame(()=>{
-      const max=document.documentElement.scrollHeight-window.innerHeight;
-      const amount=max>0?window.scrollY/max:0;
-
-      progress.style.transform=`scaleX(${amount})`;
-      ticking=false;
-    });
-
-    ticking=true;
+  if (!("IntersectionObserver" in window)) {
+    items.forEach(item => item.classList.add("visible"));
+    return;
   }
-},{passive:true});
 
-/* OPTIONAL SOFT CURSOR GLOW */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:.12});
 
-if(window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+  items.forEach((item,index) => {
+    item.style.transitionDelay = Math.min(index * 100,300) + "ms";
+    observer.observe(item);
+  });
+})();
 
-  const glow=document.createElement("div");
+/* CARD HIGHLIGHT AND SUBTLE 3D TILT */
+document.querySelectorAll(".card,.spec").forEach(panel => {
+  panel.addEventListener("pointermove",event => {
+    const rect = panel.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width;
+    const py = (event.clientY - rect.top) / rect.height;
 
-  glow.style.cssText=`
-    position:fixed;
-    width:300px;
-    height:300px;
-    border-radius:50%;
-    pointer-events:none;
-    z-index:0;
-    background:radial-gradient(circle,#a855f71c,transparent 70%);
-    transform:translate(-50%,-50%);
-    opacity:0;
-    transition:opacity .3s;
-  `;
-
-  document.body.appendChild(glow);
-
-  window.addEventListener("pointermove",e=>{
-    glow.style.left=e.clientX+"px";
-    glow.style.top=e.clientY+"px";
-    glow.style.opacity="1";
+    panel.style.setProperty("--mx",(px * 100) + "%");
+    panel.style.setProperty("--my",(py * 100) + "%");
+    panel.style.setProperty("--rx",((.5 - py) * 2.2) + "deg");
+    panel.style.setProperty("--ry",((px - .5) * 2.2) + "deg");
   },{passive:true});
 
-  document.addEventListener("pointerleave",()=>{
-    glow.style.opacity="0";
+  panel.addEventListener("pointerleave",() => {
+    panel.style.setProperty("--rx","0deg");
+    panel.style.setProperty("--ry","0deg");
   });
-}
-
+});
 </script>
 
 </body>
